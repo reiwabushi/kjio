@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI業務自動化・最小作用アーキテクト｜無料診断</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="国立大学工学部ロボット専攻出身・元エンジニア×元マーケター×税理士法人勤務のAI最適化アーキテクトが、御社の作業時間を80〜95％削減する業務自動化をご提案します。" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0f172a;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+      --shadow: 0 18px 45px rgba(15,23,42,0.9);
+      --radius-lg: 18px;
+      --radius-sm: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #000000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      margin-bottom: 12px;
+    }
+
+    .badge span {
+      margin-left: 4px;
+    }
+
+    .hero {
+      padding: 28px 18px 32px;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148,163,184,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      opacity: 0.2;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.35), transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(96,165,250,0.35), transparent 60%),
+        radial-gradient(circle at 50% 120%, rgba(129,140,248,0.35), transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 0 0 8px;
+    }
+
+    .hero-highlight {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #0b1120;
+      box-shadow: 0 10px 30px rgba(56,189,248,0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 15px 40px rgba(56,189,248,0.6);
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 32px;
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    .section p {
+      margin: 4px 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .list li {
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .card {
+      padding: 14px 13px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.7);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    .steps span {
+      font-weight: 600;
+      color: var(--text);
+      margin-right: 4px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .cta-center p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 12px 4px 0;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        padding: 32px 0 64px;
+      }
+
+      .hero {
+        padding: 32px 32px 34px;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .section {
+        padding: 22px 22px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">
+        <span>AI業務自動化・最小作用アーキテクト</span>
+      </div>
+      <h1 class="hero-title">
+        御社の<span class="hero-highlight">「毎月の作業時間」</span>を<br />
+        80〜95％削減するAI最適化
+      </h1>
+      <p class="hero-sub">
+        国立大学工学部ロボット専攻出身。元エンジニア・元マーケター・税理士法人勤務の
+        <strong>AI最適化アーキテクト</strong>が、経理・請求書・メール・Excel業務を
+        「最小の労力で回る仕組み」に再設計します。
+      </p>
+      <p class="hero-meta">
+        <strong>対象：</strong> 中小企業経営者／士業事務所／クリニック／店舗ビジネス など
+      </p>
+
+      <div class="hero-cta">
+        <!-- ▼ ここをあなたのフォームURLに変更 -->
+        <a href="#contact" class="btn-primary">15分の無料診断を予約する</a>
+        <span class="btn-secondary">まずは「どこが自動化できるか」を一緒に可視化します</span>
+      </div>
+      <p class="hero-note">
+        ※ 無理な営業は一切しません。まずは現状の「ムダな負担（作用S）」の見える化から。
+      </p>
+    </header>
+
+    <!-- Profile / Authority -->
+    <section class="section" id="about">
+      <div class="section-kicker">WHO AM I</div>
+      <h2 class="section-title">なぜ「AI業務最適化」がここまで得意なのか</h2>
+      <p>
+        ただのエンジニアでも、ただのマーケターでもありません。<br />
+        <strong>工学 × プログラミング × WEBマーケ × 会計・税務 × 抽象思考（OS）</strong>を
+        1人で扱える、日本でもかなり珍しいタイプです。
+      </p>
+      <ul class="list">
+        <li>国立大学 工学部（ロボット専攻）で「最適制御・システム設計」を学ぶ</li>
+        <li>エンジニアとして開発現場を経験し、コードと仕組みの両方に精通</li>
+        <li>WEBマーケティング・アドアフィで成果を出し、「売上に直結する導線」を理解</li>
+        <li>現在は税理士法人で実務に携わり、経理・会計・税務の現場の“本当の大変さ”を理解</li>
+        <li>民法・会計・物理など、多分野を「1つのOS」で統合する抽象化思考が得意</li>
+      </ul>
+
+      <div class="pill-list">
+        <span class="pill">元エンジニア</span>
+        <span class="pill">元WEBマーケター</span>
+        <span class="pill">税理士法人勤務</span>
+        <span class="pill">国立工学部ロボット専攻</span>
+        <span class="pill">AI × 自動化 × 会計</span>
+      </div>
+    </section>
+
+    <!-- Pain -->
+    <section class="section">
+      <div class="section-kicker">PROBLEMS</div>
+      <h2 class="section-title">こんな「ムダな作業」に、心当たりはありませんか？</h2>
+      <ul class="list">
+        <li>毎月の請求書作成・送付に、毎回数時間以上かかっている</li>
+        <li>経理・会計の入力で、スタッフが疲弊している／残業が多い</li>
+        <li>メール・LINE・問い合わせ対応で、本来の仕事に集中できない</li>
+        <li>Excel管理が属人化しており、担当者しか仕組みがわからない</li>
+        <li>「AIを入れたい」が、何から手をつけていいか全くわからない</li>
+      </ul>
+      <p>
+        これらはすべて、物理でいうところの<strong>「作用Sが大きすぎる状態」</strong>です。<br />
+        私の役割は、御社の業務を「最小作用のルート」に乗せ直すことです。
+      </p>
+    </section>
+
+    <!-- Solution / Service -->
+    <section class="section">
+      <div class="section-kicker">SOLUTION</div>
+      <h2 class="section-title">AI × 最小作用OSで、御社の業務フローを再設計します</h2>
+      <p>
+        私が行うのは、「AIツールの紹介」ではありません。<br />
+        <strong>御社の業務フローそのものを分解し、時間・労力・ミス・複雑さを最小にする“新しい動線”を設計</strong>します。
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">ライトプラン</div>
+          <div class="card-tagline">まずは1〜2業務をピンポイントで自動化</div>
+          <div class="price">目安：5〜15万円</div>
+          <ul class="list">
+            <li>業務ヒアリング（オンライン）</li>
+            <li>自動化ポイントの抽出</li>
+            <li>AI／スクリプトを使った自動化 1〜2本</li>
+            <li>簡単な使い方マニュアル</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">スタンダードプラン</div>
+          <div class="card-tagline">毎月のルーチンをまとめて“最小作用化”</div>
+          <div class="price">目安：20〜80万円</div>
+          <ul class="list">
+            <li>経理・請求・問い合わせなど、複数業務の棚卸し</li>
+            <li>業務フローの可視化＆作用Sの分析</li>
+            <li>AI自動化スクリプト 3〜6本</li>
+            <li>社内向け簡易マニュアル・レクチャー</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">プレミアムプラン</div>
+          <div class="card-tagline">社内専用AIポータルで「AIが隣にいる状態」へ</div>
+          <div class="price">目安：100〜300万円</div>
+          <ul class="list">
+            <li>AIで社内情報・マニュアルを検索できる「社内AIポータル」構築</li>
+            <li>全体業務の最小作用フロー設計</li>
+            <li>AIチャットボット・自動化スクリプト10〜20本</li>
+            <li>伴走サポート（数ヶ月〜）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section">
+      <div class="section-kicker">PROCESS</div>
+      <h2 class="section-title">導入の流れ（無料診断 → 小さな成功体験から）</h2>
+      <ol class="steps">
+        <li><span>① 無料診断のお申し込み</span>フォームから、ご都合の良い日時をお送りください。</li>
+        <li><span>② 15分のオンラインヒアリング</span>現在の業務の流れと、お困りごとを伺います。</li>
+        <li><span>③ 「作用S」の見える化</span>時間・労力・ミス・複雑さが大きい箇所を、1枚の図にして共有します。</li>
+        <li><span>④ 改善プランのご提案</span>ライト〜プレミアムまで、御社の状況に合わせたプランをご提案します。</li>
+        <li><span>⑤ 実装〜運用サポート</span>小さな自動化から始めて、「手応え」を感じていただいてから拡張します。</li>
+      </ol>
+      <p class="small">
+        ※ 無料診断だけ受けて終了でも大丈夫です。<br />
+        「どこが自動化できるのか知りたい」という段階でも、お気軽にお申し込みください。
+      </p>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section" id="contact">
+      <div class="section-kicker">FREE DIAGNOSIS</div>
+      <h2 class="section-title">まずは「15分の無料診断」から、お気軽にどうぞ</h2>
+      <p>
+        下記ボタンから、簡単なフォームにご入力ください。<br />
+        業務内容とご希望の日時を拝見し、折り返しご連絡いたします。
+      </p>
+
+      <div class="cta-center">
+        <!-- ▼ GoogleフォームやnotionフォームなどのURLに変更してください -->
+        <p>フォームにご入力いただくだけでOKです（所要時間2〜3分）。</p>
+        <a href="https://example.com/your-form-url" class="btn-primary">無料診断フォームを開く</a>
+        <p class="small">
+          ※ Zoom／Google Meetなど、ご希望のツールで対応可能です。<br />
+          ※ 秘密厳守。診断内容が第三者に共有されることはありません。
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>AI業務自動化・最小作用アーキテクト</div>
+      <div>© <!-- お名前など --> </div>
+    </footer>
+  </div>
+</body>
+</html>
